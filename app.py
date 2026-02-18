@@ -15,6 +15,9 @@ def siguiente_mes(fecha):
     else:
         return datetime(anio, mes + 1, 1)
 
+def formato_argentino(numero):
+    return f"{numero:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
 def actualizar_por_inflacion(monto, fecha_inicio, fecha_fin, indices):
     inicio = datetime.combine(fecha_inicio, datetime.min.time())
     fin = datetime.combine(fecha_fin, datetime.min.time())
@@ -49,7 +52,7 @@ def actualizar_por_inflacion(monto, fecha_inicio, fecha_fin, indices):
 
 
 # -----------------------------
-# Índices reales (ejemplo)
+# Índices reales 
 # -----------------------------
 indices = {
      "2024-01": 1.217,
@@ -79,12 +82,14 @@ indices = {
     "2026-01": 1.031
 }
 
+
 # -----------------------------
 # Interfaz Streamlit
 # -----------------------------
 
-st.title("Calculadora de actualización por inflación")
-st.write("Ingresá los datos y obtené el monto actualizado según los índices mensuales.")
+st.set_page_config(page_title="Calculadora por IPCBA", page_icon="📈")
+st.title("Calculadora de inflación según IPC BA")
+st.write("Ingresá los datos y obtené el monto actualizado según los índices mensuales de CABA.")
 
 monto = st.number_input("Monto en pesos", min_value=0.0, step=100.0)
 
@@ -94,6 +99,9 @@ fin = st.date_input("Fecha de fin o renovación")
 if st.button("Calcular"):
     try:
         monto_final = actualizar_por_inflacion(monto, inicio, fin, indices)
-        st.success(f"El monto actualizado es: ${monto_final:,.2f}")
+        st.success(f"El monto actualizado es: ${formato_argentino(monto_final:,.2f)}")
     except ValueError as e:
         st.error(f"⚠️ {str(e)}")
+
+st.write("Fuente: Instituto de Estadística y Censos de la Ciudad Autónoma de Buenos Aires")
+
