@@ -99,7 +99,7 @@ fin = st.date_input("Fecha de fin o renovación")
 if st.button("Calcular"):
     try:
         monto_final = actualizar_por_inflacion(monto, inicio, fin, indices)
-        st.success(f"El monto actualizado es: ${formato_argentino(monto_final:,.2f)}")
+        st.success(f"El monto actualizado es: ${formato_argentino(monto_final)}")
     except ValueError as e:
         st.error(f"⚠️ {str(e)}")
 
